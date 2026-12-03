@@ -4,11 +4,7 @@ import 'package:flutter/material.dart';
 
 import 'app_colors.dart';
 
-// Draws a pie chart with two parts:
-// teal   = what the student pays
-// orange = what the financial aid saves
 class PieChart extends StatelessWidget {
-  // A number from 0 to 1. Example: 0.8 means the student pays 80%.
   final double paidPart;
 
   const PieChart({super.key, required this.paidPart});
@@ -34,9 +30,9 @@ class PiePainter extends CustomPainter {
     Paint tealPaint = Paint()..color = teal;
     Paint orangePaint = Paint()..color = orange;
 
-    double start = -pi / 2; // start at the top
-    double paidAngle = 2 * pi * paidPart; // size of the teal part
-    double aidAngle = 2 * pi - paidAngle; // the rest is orange
+    double start = -pi / 2;
+    double paidAngle = 2 * pi * paidPart;
+    double aidAngle = 2 * pi - paidAngle;
 
     canvas.drawArc(area, start, paidAngle, true, tealPaint);
     canvas.drawArc(area, start + paidAngle, aidAngle, true, orangePaint);
